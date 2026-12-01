@@ -8,23 +8,25 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ROTAS
+// Rotas
 app.use('/api/usuarios', require('./routes/UsuarioRoutes'));
 app.use('/api/auth', require('./routes/UsuarioRoutes'));
 
 app.use('/api/categorias', require('./routes/CategoriaRoutes'));
 app.use('/api/produtos', require('./routes/ProdutoRoutes'));
 app.use('/api/carrinho', require('./routes/CarrinhoRoutes'));
+
 app.use('/api/pedidos', require('./routes/CompraRoutes'));
 app.use('/api/compras', require('./routes/CompraRoutes'));
+
 app.use('/api/notas-fiscais', require('./routes/NotaFiscalRoutes'));
 
-// ROTA INICIAL
+// Rota inicial
 app.get('/', (req, res) => {
     res.json({ mensagem: 'API BioStore funcionando!' });
 });
 
-// TRATAMENTO DE ERROS
+// Tratamento de erros
 app.use((erro, req, res, next) => {
     console.error(erro);
     res.status(500).json({
@@ -32,7 +34,7 @@ app.use((erro, req, res, next) => {
     });
 });
 
-// CONEXÃO E INICIALIZAÇÃO
+// Conexão e inicialização
 async function iniciarServidor() {
     try {
         const conexao = await db.getConnection();
